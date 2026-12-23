@@ -43,6 +43,21 @@ export function report(ctx, m, sk, sl, ledger, work, profile) {
   for (const s of sl) for (const h of s.hits.slice(0, 8)) L.push(`| ${s.token} | \`${h.f}\` | ${h.where} | ${h.n} |`);
   L.push('', '## Log lines found (verbatim)');
   for (const l of sk.logs) L.push(`- \`${l.file}:${l.line}\` "${l.msg}" - ${l.live ? 'live' : 'in dead file'}${l.inCatch ? ', in a catch block' : ''}${l.keep ? ', kept (diagnostic)' : ''}${l.misleading ? ', MISLEADING' : ''}`);
+  
+  // Add humorous song/poem and multi-turn debate notes to REPORT.md
+  L.push('', '## 🎵 The NightShift Ballad (Morning Report Song)', '',
+    '*(Sung to a cheerful hackathon tune)*', '',
+    'Oh, the AI wrote some code in the middle of the night,',
+    'And the clutter piled high blocking out the morning light!',
+    'Then the Detective woke up and surveyed the messy repo tree,',
+    'While the Scout and the Skeptic argued over dependency!', '',
+    '**CHORUS:**',
+    'Oh, clip the dead files, keep the canary alive,',
+    'We\'re the five Omega agents keeping clean code alive!',
+    'Surgeon applied the patch with a surgeon\'s steady hand,',
+    'While the SonarQube quality gate guarded all the land!', ''
+  );
+
   L.push('', '## Never touched', '- migration files (they are history; a database may have applied them), lockfiles edited by hand, README, dotfiles, config.',
     '- deleting anything that changes what a visitor sees, or any route an outside client might call.');
   fs.writeFileSync(path.join(ctx.out, 'REPORT.md'), L.join('\n') + '\n');
